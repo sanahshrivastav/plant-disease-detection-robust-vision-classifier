@@ -1,12 +1,6 @@
 # Plant Disease Detection — A Robust & Interpretable Vision Classifier  
 **ResNet50 + Custom CNN · Clean Splits · Ablations · Uncertainty · Domain Shift · Grad-CAM · Integrated Gradients · TorchScript Export**
 
-This repository contains a complete, research-oriented pipeline for plant disease classification using deep learning.  
-The project focuses not only on high accuracy, but also on **robust evaluation**, **interpretability**, **uncertainty estimation**, and **reproducible engineering practices**—the aspects typically expected in strong MS CS / ML application portfolios.
-
----
-
-## 🚀 Project Highlights
 
 ### **1. Leak-Free Dataset Handling**
 - Automatic dataset discovery.
