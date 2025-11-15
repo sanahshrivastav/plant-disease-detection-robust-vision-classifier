@@ -1,0 +1,16 @@
+{
+  "custom": {
+    "loss": 0.0,
+    "acc": 1.0,
+    "macro_f1": 1.0,
+    "micro_f1": 1.0,
+    "weighted_f1": 1.0
+  },
+  "resnet": {
+    "loss": 0.0,
+    "acc": 1.0,
+    "macro_f1": 1.0,
+    "micro_f1": 1.0,
+    "weighted_f1": 1.0
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "dataset_root": "./data",
+  "num_classes": 1,
+  "custom_ckpt": "/content/drive/MyDrive/plant_disease_detection/custom_cnn_best.pth",
+  "resnet_ckpt": "/content/drive/MyDrive/plant_disease_detection/resnet50_best.pth",
+  "custom_onnx": "/content/drive/MyDrive/plant_disease_detection/custom_cnn.onnx",
+  "resnet_onnx": "/content/drive/MyDrive/plant_disease_detection/resnet50.onnx",
+  "resnet_tflite": "/content/drive/MyDrive/plant_disease_detection/resnet50_int8.tflite"
+}

@@ -1,0 +1,44 @@
+[
+  {
+    "epoch": 1,
+    "tr_loss": 0.0,
+    "tr_acc": 1.0,
+    "val_loss": 0.0,
+    "val_acc": 1.0
+  },
+  {
+    "epoch": 2,
+    "tr_loss": 0.0,
+    "tr_acc": 1.0,
+    "val_loss": 0.0,
+    "val_acc": 1.0
+  },
+  {
+    "epoch": 3,
+    "tr_loss": 0.0,
+    "tr_acc": 1.0,
+    "val_loss": 0.0,
+    "val_acc": 1.0
+  },
+  {
+    "epoch": 4,
+    "tr_loss": 0.0,
+    "tr_acc": 1.0,
+    "val_loss": 0.0,
+    "val_acc": 1.0
+  },
+  {
+    "epoch": 5,
+    "tr_loss": 0.0,
+    "tr_acc": 1.0,
+    "val_loss": 0.0,
+    "val_acc": 1.0
+  },
+  {
+    "epoch": 6,
+    "tr_loss": 0.0,
+    "tr_acc": 1.0,
+    "val_loss": 0.0,
+    "val_acc": 1.0
+  }
+]
