@@ -56,9 +56,10 @@ The recommended way to run the project is using the provided **Colab Notebook**,
 
 1.  **Clone the Repository:**
 
-git clone https://github.com/<sanahshrivastav>/plant-disease-detection-robust-vision-classifier.git
-cd plant-disease-detection-robust-vision-classifier
-pip install -r requirements.txt
+https://github.com/sanahshrivastav/plant-disease-detection-robust-vision-classifier.git
+git@github.com:sanahshrivastav/plant-disease-detection-robust-vision-classifier.git
+gh repo clone sanahshrivastav/plant-disease-detection-robust-vision-classifier
+
 
 3.  **Install Dependencies:**
    
