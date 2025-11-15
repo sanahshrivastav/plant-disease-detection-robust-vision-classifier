@@ -1,86 +1,87 @@
-# Plant Disease Detection — A Robust & Interpretable Vision Classifier  
+# Plant Disease Detection: A Robust & Interpretable Vision Classifier
 **ResNet50 + Custom CNN · Clean Splits · Ablations · Uncertainty · Domain Shift · Grad-CAM · Integrated Gradients · TorchScript Export**
 
 
-### **1. Leak-Free Dataset Handling**
-- Automatic dataset discovery.
-- Strict train/validation split with **filename-level leakage checks**.
-- Script saves `split_integrity.txt` proving no overlap.
 
-### **2. Two Complementary Models**
-- **CustomCNN** – lightweight baseline.
-- **ResNet50 (Transfer Learning)** – freeze → fine-tune schedule.
+A comprehensive deep learning pipeline for classifying plant diseases using the **PlantVillage dataset**, focusing on **leak-free data handling**, **model comparison**, **robust evaluation**, and **model interpretability (XAI)** for agricultural deployment.
 
-### **3. Modern Training Features**
-- AMP (Mixed Precision) on GPU.
-- Checkpointing with best-epoch tracking.
-- Learning rate scheduling (ReduceLROnPlateau).
+[![Python 3.9+](https://img.shields.io/badge/Python-3.9%2B-blue?style=flat-square&logo=python)](https://www.python.org/)
+[![PyTorch 2.0+](https://img.shields.io/badge/PyTorch-2.0%2B-red?style=flat-square&logo=pytorch)](https://pytorch.org/)
+[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg?style=flat-square)](https://opensource.org/licenses/MIT)
 
-### **4. Evaluations Beyond Accuracy**
-Outputs across the entire pipeline include:
-- Accuracy  
-- Precision / Recall  
-- **Macro F1**, **Micro F1**, **Weighted F1**  
-- Per-class metrics  
-- Normalized confusion matrices  
-- Full classification report (`sklearn`)
+---
 
-All stored in:
-eval_summary.json
-resnet_history.json
+## Key Features & Methodology
 
+This project goes beyond simple accuracy to build a production-ready classifier, leveraging state-of-the-art techniques.
 
-### **5. Ablation Studies**
-Small but meaningful ablations:
-- Augmentation vs no augmentation  
-- Frozen vs fully fine-tuned backbone  
-- Effect of few-epoch training  
-Saved in:  
-`ablation_quick.csv`
+### 1. Robustness & Model Comparison
 
-### **6. Domain-Shift Testing**
-Model evaluated under:
-- Blur
-- Color jitter
-- Sharpness shifts
-- 30° rotations
+* **Complementary Models:** Trains a **Custom CNN** (as a lightweight baseline) and a powerful **ResNet50** (using a sophisticated transfer learning schedule: initial freeze followed by fine-tuning).
+* **Ablation Studies:** Quantifies the impact of core techniques (data augmentation, fine-tuning) on performance. Results are summarized in `ablation_quick.csv`.
+* **Domain Shift Testing:** Evaluates model reliability under real-world image distortions (blur, color jitter, rotation) to assess generalization.
 
-Results saved in:  
-`shift_results.json`
+### 2. Leak-Free Data Handling
 
-### **7. Uncertainty & Calibration**
-- **MC-Dropout** entropy estimates  
-- **ECE (Expected Calibration Error)**  
+* **Rigorous Splitting:** Implements a strict, **filename-level train/validation split** with automated checks to guarantee no data leakage, ensuring honest performance metrics.
+* **Integrity Check:** A `split_integrity.txt` artifact confirms zero overlap between the training and validation sets.
 
-Saved in:
-`uncertainty_stats.json`
+### 3. Advanced Evaluation (XAI & Uncertainty)
 
-### **8. Model Interpretability**
-Two complementary attribution methods:
-- **Grad-CAM**
-- **Integrated Gradients**
+* **Comprehensive Metrics:** Outputs go beyond simple accuracy, providing **Macro F1**, **Micro F1**, **Weighted F1**, and **Per-class metrics** via a full `sklearn` classification report.
+* **Interpretability (XAI):** Uses two leading attribution methods to visualize model decision-making:
+    * **Grad-CAM:** Generates heatmaps to show *where* the model looks (e.g., the specific disease lesion).
+    * **Integrated Gradients:** Provides feature importance scores for finer-grained analysis.
+* **Uncertainty & Calibration:** Measures model confidence using **MC-Dropout entropy estimates** and **Expected Calibration Error (ECE)**, crucial for safety and reliability.
 
-Outputs saved as visualization images for reports.
+### 4. Deployment-Ready Artifacts
 
-### **9. Deployment-Ready Exports**
-- TorchScript (`.pt`) for PyTorch mobile / C++  
-- Optional ONNX (`.onnx`) export  
-- TFLite conversion guarded (avoids Colab failures)
+* **Optimized Export:** Exports the best-performing models to **TorchScript (`.pt`)** for seamless integration into C++ or mobile (PyTorch Mobile) environments.
+* **Engineering Standards:** Uses **Automatic Mixed Precision (AMP)** for faster training on GPU and employs deterministic seeds for reproducible results.
 
-Artifacts saved in:
-custom_cnn_script.pt
-resnet50_script.pt
+---
 
-### **10. Engineering Best Practices**
-- Deterministic seeds  
-- Lightweight, safe setup (no numpy-breaking installs)  
-- All metadata saved in:  
-  `run_summary.json`
+## Getting Started
+
+The recommended way to run the project is using the provided **Colab Notebook**, which handles all dependencies and environment setup automatically.
+
+### A. Run via Google Colab (Recommended)
+
+1.  Open the notebook: `notebooks/full_project.ipynb` in Google Colab.
+2.  Set the runtime to **GPU** (Runtime -> Change runtime type -> T4 GPU).
+3.  Follow the instructions in the notebook to set your Kaggle credentials.
+4.  Run the cells sequentially to download data, train both models, run ablations, and generate all final reports/artifacts.
+
+### B. Local Installation (For Development)
+
+1.  **Clone the Repository:**
+
+git clone https://github.com/<sanahshrivastav>/plant-disease-detection-robust-vision-classifier.git
+cd plant-disease-detection-robust-vision-classifier
+pip install -r requirements.txt
+
+3.  **Install Dependencies:**
+   
+    pip install -r requirements.txt
+    ```
+
+4.  **Run the Pipeline:**
+    * First, manually download and place the dataset (see **Dataset** section).
+    * Execute the main scripts:
+    ```
+    # Train and evaluate models (CustomCNN and ResNet50)
+    python train.py
+    
+    # Run full evaluation, ablations, and uncertainty tests
+    python eval.py
+    
+    # Export models to TorchScript
+    python export.py
+    ```
 
 ---
 
 ## Project Structure
-
 plant-disease-detection-robust-vision-classifier/
 │
 ├── train.py                    # Training pipeline
@@ -103,14 +104,23 @@ plant-disease-detection-robust-vision-classifier/
 │
 └── README.md
 
-### Dataset
-https://www.kaggle.com/datasets/vipoooool/new-plant-diseases-dataset
+---
+
+## 📊 Key Results Summary
+
+The **ResNet50** model, utilizing the Freeze → Fine-tune schedule and image augmentation, achieved the highest performance.
+
+| Model | Training Config | Validation Accuracy | Macro F1 Score | Validation Loss |
+| :--- | :--- | :--- | :--- | :--- |
+| **ResNet50** | **Augmented & Fine-tuned** | **96.91%** | **0.9669** | 0.1065 |
+| ResNet50 | Augmented, Frozen Backbone | 96.25% | 0.9591 | N/A |
+| Custom CNN | Augmented & Trained | 93.29% | 0.9271 | 0.2317 |
 
 
-## Installation
 
-Clone the repo:
+## 💾 Dataset
 
-git clone https://github.com/<sanahshrivastav>/plant-disease-detection-robust-vision-classifier.git
-cd plant-disease-detection-robust-vision-classifier
-pip install -r requirements.txt
+This project uses the **New Plant Diseases Dataset**.
+
+* **Source:** [Kaggle Dataset Link](https://www.kaggle.com/datasets/vipoooool/new-plant-diseases-dataset)
+* **Content:** Contains over 87,000 images across 38 classes of plant leaves (26 plant species with various disease and healthy categories).
